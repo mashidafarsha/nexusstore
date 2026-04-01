@@ -7,7 +7,7 @@ import {
 } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 
-const API_BASE = 'http://localhost:5000/api';
+const API_BASE = (import.meta.env.VITE_API_URL || "http://localhost:5000/api");
 
 const CATEGORIES = [
   { name: 'All',          icon: Sparkles,  color: 'text-[#C1FF00]',  bg: 'bg-[#C1FF00]/10',  border: 'border-[#C1FF00]/20' },

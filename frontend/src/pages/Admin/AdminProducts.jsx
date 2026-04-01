@@ -40,7 +40,7 @@ const AdminProducts = () => {
 
   const fetchProducts = useCallback(async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/products');
+      const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000/api"}/products`);
       const data = await response.json();
       if (response.ok) {
         setProducts(data);
@@ -59,7 +59,7 @@ const AdminProducts = () => {
     const fetchOrders = async () => {
       try {
         const token = localStorage.getItem('nexusToken');
-        const response = await fetch('http://localhost:5000/api/orders', {
+        const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000/api"}/orders`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         const data = await response.json();
@@ -77,7 +77,7 @@ const AdminProducts = () => {
   const toggleFeatured = async (id) => {
     try {
       const token = localStorage.getItem('nexusToken');
-      const response = await fetch(`http://localhost:5000/api/products/${id}/featured`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000/api"}/products/${id}/featured`, {
         method: 'PATCH',
         headers: {
           'Authorization': `Bearer ${token}`
@@ -95,7 +95,7 @@ const AdminProducts = () => {
     if (!deleteConfirmId) return;
     try {
       const token = localStorage.getItem('nexusToken');
-      const response = await fetch(`http://localhost:5000/api/products/${deleteConfirmId}`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000/api"}/products/${deleteConfirmId}`, {
         method: 'DELETE',
         headers: {
           'Authorization': `Bearer ${token}`

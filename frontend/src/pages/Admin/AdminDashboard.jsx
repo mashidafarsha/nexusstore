@@ -37,8 +37,8 @@ const AdminDashboard = () => {
       const headers = { 'Authorization': `Bearer ${token}` };
 
       const [usersRes, ordersRes] = await Promise.all([
-        fetch('http://localhost:5000/api/admin/users', { headers }),
-        fetch('http://localhost:5000/api/orders', { headers })
+        fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000/api"}/admin/users`, { headers }),
+        fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000/api"}/orders`, { headers })
       ]);
 
       const [users, orders] = await Promise.all([
@@ -75,7 +75,7 @@ const AdminDashboard = () => {
   const handleVendorStatus = async (userId, status) => {
     try {
       const token = localStorage.getItem('nexusToken');
-      const response = await fetch(`http://localhost:5000/api/admin/users/${userId}`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000/api"}/admin/users/${userId}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

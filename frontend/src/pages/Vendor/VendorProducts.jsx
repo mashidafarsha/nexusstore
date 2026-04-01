@@ -45,7 +45,7 @@ const VendorProducts = () => {
   const fetchProducts = useCallback(async () => {
     try {
       const token = localStorage.getItem('nexusToken');
-      const response = await fetch('http://localhost:5000/api/products/vendor/me', {
+      const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000/api"}/products/vendor/me`, {
         headers: {
           'Authorization': `Bearer ${token}`
         }
@@ -83,8 +83,8 @@ const VendorProducts = () => {
       }
 
       const url = isEditMode 
-        ? `http://localhost:5000/api/products/${editingId}`
-        : 'http://localhost:5000/api/products';
+        ? `${import.meta.env.VITE_API_URL || "http://localhost:5000/api"}/products/${editingId}`
+        : `${import.meta.env.VITE_API_URL || "http://localhost:5000/api"}/products`;
       
       const method = isEditMode ? 'PUT' : 'POST';
 
@@ -113,7 +113,7 @@ const VendorProducts = () => {
     
     try {
       const token = localStorage.getItem('nexusToken');
-      const response = await fetch(`http://localhost:5000/api/products/${deleteConfirmId}`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000/api"}/products/${deleteConfirmId}`, {
         method: 'DELETE',
         headers: {
           'Authorization': `Bearer ${token}`

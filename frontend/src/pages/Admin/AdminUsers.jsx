@@ -38,7 +38,7 @@ const AdminUsers = () => {
   const fetchUsers = useCallback(async () => {
     try {
       const token = localStorage.getItem('nexusToken');
-      const response = await fetch('http://localhost:5000/api/admin/users', {
+      const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000/api"}/admin/users`, {
         headers: {
           'Authorization': `Bearer ${token}`
         }
@@ -74,7 +74,7 @@ const AdminUsers = () => {
   const handleUpdateUser = async (userId, updates) => {
     try {
       const token = localStorage.getItem('nexusToken');
-      const response = await fetch(`http://localhost:5000/api/admin/users/${userId}`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000/api"}/admin/users/${userId}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -104,7 +104,7 @@ const AdminUsers = () => {
     if (!deleteConfirmId) return;
     try {
       const token = localStorage.getItem('nexusToken');
-      const response = await fetch(`http://localhost:5000/api/admin/users/${deleteConfirmId}`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000/api"}/admin/users/${deleteConfirmId}`, {
         method: 'DELETE',
         headers: {
           'Authorization': `Bearer ${token}`
@@ -126,7 +126,7 @@ const AdminUsers = () => {
     e.preventDefault();
     try {
       const token = localStorage.getItem('nexusToken');
-      const response = await fetch('http://localhost:5000/api/admin/users', {
+      const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000/api"}/admin/users`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

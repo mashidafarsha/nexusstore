@@ -55,7 +55,7 @@ const CheckoutPage = () => {
   const validateCoupon = async () => {
     try {
       const token = localStorage.getItem('nexusToken');
-      const response = await fetch('http://localhost:5000/api/coupons/validate', {
+      const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000/api"}/coupons/validate`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -86,7 +86,7 @@ const CheckoutPage = () => {
     setLoading(true);
     try {
       const token = localStorage.getItem('nexusToken');
-      const response = await fetch('http://localhost:5000/api/orders/create-payment-intent', {
+      const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000/api"}/orders/create-payment-intent`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -110,7 +110,7 @@ const CheckoutPage = () => {
     setError(null);
     try {
       const token = localStorage.getItem('nexusToken');
-      const response = await fetch('http://localhost:5000/api/orders', {
+      const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000/api"}/orders`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

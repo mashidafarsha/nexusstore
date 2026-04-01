@@ -26,7 +26,7 @@ app.use(helmet());
 
 // Cross-Origin Resource Sharing
 app.use(cors({
-    origin: 'http://localhost:5173', // Vite local dev server
+    origin: process.env.CLIENT_URL || 'http://localhost:5173', // Vite local dev server fallback
     credentials: true, 
 }));
 

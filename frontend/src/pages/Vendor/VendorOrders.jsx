@@ -25,7 +25,7 @@ const VendorOrders = () => {
     const fetchOrders = async () => {
       try {
         const token = localStorage.getItem('nexusToken');
-        const response = await fetch('http://localhost:5000/api/orders/vendor', {
+        const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000/api"}/orders/vendor`, {
           headers: {
             'Authorization': `Bearer ${token}`
           }
@@ -45,7 +45,7 @@ const VendorOrders = () => {
   const handleUpdateStatus = async (orderId, itemId, newStatus) => {
     try {
       const token = localStorage.getItem('nexusToken');
-      const response = await fetch(`http://localhost:5000/api/orders/${orderId}/item/${itemId}`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL || "http://localhost:5000/api"}/orders/${orderId}/item/${itemId}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
